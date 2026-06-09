@@ -13,19 +13,31 @@ def main():
     bg_img2 = pg.transform.flip(bg_img,True,False)
     kouka3_img = pg.image.load("fig/3.png") ##練習３作成
     kouka3_img = pg.transform.flip(kouka3_img,True,False) ##練習３反転
+    kouka_rect = kouka3_img.get_rect()
+    kouka_rect.center = 300, 200 
     tmr = 0
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
-
+        
+        key_lst = pg.key.get_pressed()
+        if key_lst[pg.K_UP]:
+            kouka_rect.move_ip(0,-1)
+        if key_lst[pg.K_DOWN]:
+            kouka_rect.move_ip(0,+1)
+        if key_lst[pg.K_LEFT]:
+            kouka_rect.move_ip(-1,0)
+        if key_lst[pg.K_RIGHT]:
+            kouka_rect.move_ip(+1,0)
         x = tmr % 3200
         screen.blit(bg_img, [-x, 0]) ##練習５　背景画像の移動
         screen.blit(bg_img2, [-x + 1600, 0])
         screen.blit(bg_img, [-x + 3200, 0])
-        screen.blit(kouka3_img, [300,200]) ##練習４描画
+        screen.blit(kouka3_img, kouka_rect) ##練習４描画
+        key_lst = pg.key.get_pressed()
         pg.display.update()
         tmr += 1        
-        clock.tick(2000) ##練習６
+        clock.tick(200) ##練習６
 
 
 if __name__ == "__main__":
