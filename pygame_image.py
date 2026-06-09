@@ -21,10 +21,12 @@ def main():
             if event.type == pg.QUIT: return
         
         key_lst = pg.key.get_pressed()
+        if not any(key_lst):
+            kouka_rect.move_ip(-1,0)
         if key_lst[pg.K_UP]:
-            kouka_rect.move_ip(0,-1)
+            kouka_rect.move_ip(-1,-1)
         if key_lst[pg.K_DOWN]:
-            kouka_rect.move_ip(0,+1)
+            kouka_rect.move_ip(-1,+1)
         if key_lst[pg.K_LEFT]:
             kouka_rect.move_ip(-1,0)
         if key_lst[pg.K_RIGHT]:
