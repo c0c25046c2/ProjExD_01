@@ -21,16 +21,31 @@ def main():
             if event.type == pg.QUIT: return
         
         key_lst = pg.key.get_pressed()
+        x1 = 0
+        y = 0
+
         if not any(key_lst):
-            kouka_rect.move_ip(-1,0)
+            x1 = -1
+            y = 0
+            ##kouka_rect.move_ip(-1,0)
         if key_lst[pg.K_UP]:
-            kouka_rect.move_ip(-1,-1)
+            x1 = -1
+            y = -1
+            ##kouka_rect.move_ip(-1,-1)
         if key_lst[pg.K_DOWN]:
-            kouka_rect.move_ip(-1,+1)
+            x1 = -1
+            y = 1
+            ##kouka_rect.move_ip(-1,+1)
         if key_lst[pg.K_LEFT]:
-            kouka_rect.move_ip(-1,0)
+            x1 = -2
+            y = 0
+            ##kouka_rect.move_ip(-2,0)
         if key_lst[pg.K_RIGHT]:
-            kouka_rect.move_ip(+1,0)
+            x1 = 1
+            y = 0
+            ##kouka_rect.move_ip(+1,0)
+
+        kouka_rect.move_ip(x1,y)
         x = tmr % 3200
         screen.blit(bg_img, [-x, 0]) ##練習５　背景画像の移動
         screen.blit(bg_img2, [-x + 1600, 0])
